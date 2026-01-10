@@ -7,7 +7,7 @@ from fastapi.responses import ORJSONResponse
 
 from alfa_erp_fastapi_opt.config import get_settings
 from alfa_erp_fastapi_opt.database import criar_tabelas
-from alfa_erp_fastapi_opt.routes import clientes
+from alfa_erp_fastapi_opt.routes import clientes, vendas
 
 settings = get_settings()
 
@@ -30,6 +30,7 @@ app.add_middleware(
 
 # Rotas
 app.include_router(clientes.router, prefix=settings.api_prefix)
+app.include_router(vendas.router, prefix=settings.api_prefix)
 
 
 @app.on_event("startup")

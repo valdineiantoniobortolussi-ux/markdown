@@ -7,6 +7,7 @@ from flask_cors import CORS
 from alfa_erp_flask.config import get_config
 from alfa_erp_flask.database import db, init_db
 from alfa_erp_flask.routes.clientes import clientes_bp
+from alfa_erp_flask.routes.vendas import vendas_bp
 
 
 def create_app(config_class=None):
@@ -26,6 +27,7 @@ def create_app(config_class=None):
 
     # Registrar blueprints
     app.register_blueprint(clientes_bp)
+    app.register_blueprint(vendas_bp)
 
     # Health check
     @app.route("/health", methods=["GET"])

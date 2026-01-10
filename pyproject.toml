@@ -1,0 +1,8 @@
+[tool.ruff]
+# Ajustes para reduzir avisos que aparecem no editor
+ignore = ["W293", "I001"]
+line-length = 88
+select = ["E", "F", "W", "C90", "N"]
+
+[tool.isort]
+profile = "black"

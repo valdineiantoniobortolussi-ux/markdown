@@ -1,0 +1,101 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alfa-erp-backend"
+dynamic = ["version"]
+description = "Alfa ERP Backend com 32 módulos escaláveis para gestão empresarial"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+  { name = "Seu Nome", email = "seu-email@empresa.com" },
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Environment :: Web Environment",
+  "Framework :: FastAPI",
+  "Topic :: Office/Business",
+]
+dependencies = [
+  "fastapi>=0.104.0",
+  "uvicorn[standard]>=0.24.0",
+  "pydantic>=2.5.0",
+  "pydantic-settings>=2.1.0",
+  "sqlalchemy>=2.0.0",
+  "alembic>=1.13.0",
+  "psycopg[binary]>=3.0.0",
+  "python-dotenv>=1.0.0",
+  "httpx>=0.25.0",
+  "python-multipart>=0.0.6",
+  "python-jose[cryptography]>=3.3.0",
+  "passlib[bcrypt]>=1.7.4",
+  "email-validator>=2.1.0",
+  "redis>=5.0.0",
+  "celery>=5.3.0",
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "pytest-asyncio>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=23.12.0",
+  "ruff>=0.1.11",
+  "mypy>=1.7.1",
+  "pre-commit>=3.6.0",
+  "sphinx>=7.2.0",
+]
+docs = [
+  "sphinx>=7.2.0",
+  "sphinx-rtd-theme>=2.0.0",
+  "sphinx-autodoc-typehints>=1.25.2",
+]
+
+[project.urls]
+Documentation = "https://empresa.com/docs"
+Repository = "https://github.com/empresa/alfa-erp-backend"
+Issues = "https://github.com/empresa/alfa-erp-backend/issues"
+
+[tool.hatch.version]
+path = "src/alfa_erp_backend/__about__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alfa_erp_backend"]
+
+[tool.black]
+line-length = 120
+target-version = ['py312']
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=alfa_erp_backend --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src/alfa_erp_backend"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "def __repr__",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if __name__ == .__main__.:",
+]

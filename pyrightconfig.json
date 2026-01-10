@@ -1,0 +1,18 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "executionEnvironments": [
+    {
+      "root": "packages/alfa_erp_backend",
+      "pythonVersion": "3.12"
+    },
+    {
+      "root": "packages/alfa_erp_backend_retaguarda_sh",
+      "pythonVersion": "3.12"
+    },
+    {
+      "root": "packages/markitdown",
+      "pythonVersion": "3.12"
+    }
+  ]
+}
